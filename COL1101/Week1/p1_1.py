@@ -1,0 +1,21 @@
+def abs_matrix_1(A):
+    for i in range(len(A)):
+        for j in range(len(A[0])):
+            if A[i][j]<0:
+                A[i][j] = -A[i][j]
+    return A
+
+def abs_matrix_2(A):
+    A1 = A.copy()
+    for i in range(len(A1)):
+        for j in range(len(A1[0])):
+            if A1[i][j]<0:
+                A1[i][j] = -A1[i][j]
+    return A1
+    
+A = [[0, 1], [2, 3], [4, 5]]
+B = abs_matrix_1(A)
+# B = abs_matrix_2(A)
+print(A[0][0])
+B[0][0] = B[0][0] - 1
+print(A[0][0])
