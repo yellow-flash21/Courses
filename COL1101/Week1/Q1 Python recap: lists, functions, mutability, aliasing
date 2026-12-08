@@ -1,0 +1,53 @@
+The goal of this problem is to help you understand how python handles assignment statements, how that results in (unintended) aliasing and mutation, and how to avoid these issues. Note that these issues are going to be a major cause of bugs in your programs, so it's best to know how to deal with them. You are strongly advised to take help of https://pythontutor.com/visualize.html to help you visualize what's going on.
+
+You might have seen in COL1000 that an 
+ matrix 
+ can be represented in python by a list of 
+ lists each of length 
+ representing a row of 
+. Of course, not all lists of lists represent matrices, for example, if L is a list of lists, not all of which have the same length, then L doesn't represent a matrix.
+
+Recall that, given a list-of-lists representation A of a matrix, the number of rows of the matrix is given by len(A), and the number of columns of the matrix is given by len(A[0]).
+
+Consider the following simple task: write a python function that, given a matrix of numbers, returns the matrix formed by replacing every number in it by its absolute value. Consider the following implementation, which has also been given to you in the file p1_1.py.
+
+def abs_matrix_1(A):
+    for i in range(len(A)):
+        for j in range(len(A[0])):
+            if A[i][j]<0:
+                A[i][j] = -A[i][j]
+    return A
+
+This almost does the job: it returns the required matrix correctly, but it also changes the input matrix -- this was unintended! This happened because assignments to elements of lists are mutating operations.
+
+Next, try predicting the output of the following piece of code (also given in p1_1.py). Then run it and see whether your guess was correct.
+
+A = [[0, 1], [2, 3], [4, 5]]
+B = abs_matrix_1(A)
+print(A[0][0])
+B[0][0] = B[0][0] - 1
+print(A[0][0])
+
+Notice anything weird? Why is A[0][0] changing due to the assignment B[0][0] = B[0][0] - 1?!
+
+A and B have become aliases as a result of the assignment B = abs_matrix_1(A), so a mutation to A results in a mutation to B, and vice versa.
+
+Let us try to fix the above two problems. Recall that if L is a list, then L.copy() creates its copy, so that L1=L.copy() makes L1 a copy of L but not aliased with L. So a mutation to L should not result in a mutation to L1 and vice versa, right? Let's try the following implementation, which has also been given to you in the file p1_1.py.
+
+def abs_matrix_2(A):
+    A1 = A.copy()
+    for i in range(len(A1)):
+        for j in range(len(A1[0])):
+            if A1[i][j]<0:
+                A1[i][j] = -A1[i][j]
+    return A1
+
+Does this solve the first problem? Does abs_matrix_2(A) returns a copy of A with all entries replaced by their absolute value, but without changing A this time? Check. Now let us run the remaining piece of code, after predicting its output first, of course.
+
+A = [[0, 1], [2, 3], [4, 5]]
+B = abs_matrix_2(A)
+print(A[0][0])
+B[0][0] = B[0][0] - 1
+print(A[0][0])
+
+Do you see what you expected? Why does the value of A[0][0] change due to the assignment B[0][0] = B[0][0] - 1 even now? What's happening? Provide an explanation in the file readme.txt. Also, fix the bug and add your code to readme.txt.
